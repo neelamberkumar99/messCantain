@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: mess-erp-api
+    runtime: node
+    region: oregon       # options: ohio, singapore, frankfurt, oregon
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        sync: false          # Set manually in Render dashboard
+      - key: JWT_SECRET
+        generateValue: true  # Render auto-generates a secure value
+      - key: FRONTEND_URL
+        sync: false          # Set to your Vercel URL after deploying frontend
